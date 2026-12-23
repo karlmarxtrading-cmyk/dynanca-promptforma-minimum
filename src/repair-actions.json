@@ -1,0 +1,66 @@
+{
+  "DPIS-001": {
+    "ID": "Letakkan marker persis pada baris pertama.",
+    "EN": "Put the exact marker on the first line."
+  },
+  "DPIS-002": {
+    "ID": "Sesuaikan isi dan marker ke DPIS 1.0 tanpa membuang makna.",
+    "EN": "Align content and marker with DPIS 1.0 without losing meaning."
+  },
+  "DPIS-003": {
+    "ID": "Lepas pembungkus luar. Pindahkan substansi ke bagian sah. Jaga blok contoh di dalam.",
+    "EN": "Remove the outer wrapper. Move substantive text into valid sections. Keep inner examples fenced."
+  },
+  "DPIS-004": {
+    "ID": "Pulihkan H1, urutan dan satu Open Issues di MASTER CONTRACT.",
+    "EN": "Restore H1 names, order and one Open Issues under MASTER CONTRACT."
+  },
+  "DPIS-005": {
+    "ID": "Gunakan enam H2 persis dalam urutan. Pindahkan detail ke H3.",
+    "EN": "Restore all six H2s in order. Move details to H3."
+  },
+  "DPIS-006": {
+    "ID": "Isi bagian wajib dari sumber. Pakai NONE hanya bila diizinkan.",
+    "EN": "Populate required sections from source. Use NONE only where allowed."
+  },
+  "DPIS-007": {
+    "ID": "Urutkan M00 dan seterusnya. Perbarui semua rujukan milestone.",
+    "EN": "Renumber from M00 and update all milestone references."
+  },
+  "DPIS-008": {
+    "ID": "Pulihkan prasyarat nyata, urutkan ulang jika didukung sumber. Pertahankan konflik siklus yang belum terjawab sebagai isu.",
+    "EN": "Restore real prerequisites. Reorder if supported. Retain unresolved circular constraints as issues."
+  },
+  "DPIS-009": {
+    "ID": "Periksa format, lokasi dan ID REQ. Bedakan tugas yang kebetulan memakai ID sama.",
+    "EN": "Check REQ syntax, location and IDs. Distinguish separate duties sharing an ID."
+  },
+  "DPIS-010": {
+    "ID": "Perbaiki ID dan lokasi AC serta COVERS yang unik dan sah.",
+    "EN": "Repair AC IDs, placement and distinct valid COVERS targets."
+  },
+  "DPIS-011": {
+    "ID": "Perbaiki REF dan cakupan dengan AC yang benar-benar menguji kewajiban.",
+    "EN": "Repair REF and coverage using ACs that genuinely test each duty."
+  },
+  "DPIS-012": {
+    "ID": "Tinjau satu per satu, terapkan keputusan sah dan sisakan isu yang masih membutuhkan jawaban.",
+    "EN": "Resolve items individually using authorized decisions. Keep genuine outstanding issues."
+  },
+  "DPIS-013": {
+    "ID": "Minta MD atau TXT UTF-8 yang terbaca jika sumber rusak. Jangan menebak karakter.",
+    "EN": "Request readable UTF-8 MD or TXT if damaged. Never guess characters."
+  },
+  "DPIS-014": {
+    "ID": "Minta bagian bernomor jika dibutuhkan. Jaga seluruh isi dan ID. Jangan klaim batas aplikasi telah teratasi tanpa uji.",
+    "EN": "Request ordered parts if needed. Retain content and IDs. Do not claim the app limit is resolved without testing."
+  },
+  "DPIS-015": {
+    "ID": "Kurangi pengulangan lewat rujukan tanpa menghapus substansi atau menaikkan target sendiri.",
+    "EN": "Reduce repetition through references. Preserve meaning and the supplied budget."
+  },
+  "DPIS-016": {
+    "ID": "Pertahankan referensi dan tandai bukti eksternal yang belum tersedia.",
+    "EN": "Preserve references and identify unavailable external evidence."
+  }
+}

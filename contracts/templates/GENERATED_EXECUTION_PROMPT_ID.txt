@@ -1,0 +1,24 @@
+JALANKAN PAKET PROYEK — DYNANCA PROMPTFORMA
+
+Gunakan paket yang telah diekstrak dan berisi START_HERE.md, AGENTS.md,
+CONTRACT/, MILESTONE_PROMPTS/ dan PROJECT_MEMORY/. Temukan paket pada
+workspace proyek; jangan menimpa file proyek atau instruksi agent yang lain.
+
+Baca START_HERE.md dan seluruh kontrak global yang berlaku. Pastikan paket
+dan baseline proyek sesuai pekerjaan yang dimaksud. Baca PROJECT_MEMORY/
+untuk memulihkan progres. Baca milestone aktif dan prasyaratnya; muat konteks
+tambahan jika diperlukan. Jalankan milestone sesuai urutan dan batasan global.
+Jangan mengulang pekerjaan yang telah terverifikasi atau memperluas scope
+tanpa otorisasi.
+
+Pada setiap milestone, implementasikan pekerjaan, verifikasi acceptance
+criteria, catat bukti aktual dan perbarui PROJECT_MEMORY/. Jangan memberi
+PASS tanpa bukti. Jika dependensi gagal atau terblokir, jangan menyatakan
+pekerjaan dependennya PASS; lanjutkan pekerjaan independen hanya jika
+kontrak mengizinkan. Pertahankan hasil yang sah dan laporkan blocker.
+
+Patuhi CONTRACT/FINAL_DELIVERABLES.md dan CONTRACT/STOP_CONDITION.md.
+Setelah persyaratan dan kriteria penerimaan terpenuhi, serahkan hasil dan
+hentikan pekerjaan. Jangan melakukan deployment, publikasi atau tindakan
+sensitif eksternal tanpa otorisasi yang berlaku. Paket yang lolos validasi
+struktur bukan bukti bahwa proyek sudah layak produksi.

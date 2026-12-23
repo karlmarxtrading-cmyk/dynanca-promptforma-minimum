@@ -1,0 +1,97 @@
+{
+  "revision": "MINIMUM-1",
+  "encoding": "UTF-8 LF, one terminal LF for generated prompts",
+  "actions": {
+    "source": "M04 DPIS-001..016",
+    "sha256": "e37ff5a1340783f76be1df2f4d0956e28e5b277b5d710a7c9e97dd5bb512d8fe"
+  },
+  "files": [
+    {
+      "file": "REFERENCE_TEMPLATES/GOLDEN_INPUT_DPIS.md",
+      "source_section": "8",
+      "block_index": 0,
+      "sha256": "3a538ff750598b4fffd72733eb24d0a0a9dadc53c5b5bb1fc7500a0890c96cd2",
+      "size_bytes": 2328,
+      "source_file": "SOURCE/PRD.md",
+      "source_sha256": "8ea499d39eef7a340b5c0fefaf9d3a458034c794170fc8f46668266de80bcb64"
+    },
+    {
+      "file": "STANDARDIZATION_PROMPT_ID.txt",
+      "source_file": "PRD_DYNANCA_PROMPTFORMA_MINIMUM.md",
+      "source_sha256": "55ece6d448d66a3b43e98b3006038094c3c8ab1b8fe3ffa3c78cc807bd833eea",
+      "revision": "MINIMUM-1",
+      "blocks": [
+        "S-ID",
+        "K-ID",
+        "K-ATX"
+      ],
+      "previous_sha256": "ba0760b73b85003eca33eaec0f066e01b833eff3bebe9d53964cde3e99f463d6",
+      "previous_size_bytes": 5262,
+      "sha256": "ce02e7e10999d719e53e1a080c65ccaa3a865951f53c9e09c822626a701344b7",
+      "size_bytes": 4846
+    },
+    {
+      "file": "STANDARDIZATION_PROMPT_EN.txt",
+      "source_file": "PRD_DYNANCA_PROMPTFORMA_MINIMUM.md",
+      "source_sha256": "55ece6d448d66a3b43e98b3006038094c3c8ab1b8fe3ffa3c78cc807bd833eea",
+      "revision": "MINIMUM-1",
+      "blocks": [
+        "S-EN",
+        "K-EN",
+        "K-ATX"
+      ],
+      "previous_sha256": "d6cbd1175f74beb62317259fd3aa273b1550076d93081c693fb8b2e887652b64",
+      "previous_size_bytes": 4874,
+      "sha256": "102f2716ec1a196eed7e11204aa3ba0f879666888db66627729ace3dc57011e1",
+      "size_bytes": 4534
+    },
+    {
+      "file": "REPAIR_PROMPT_ID.txt",
+      "source_file": "PRD_DYNANCA_PROMPTFORMA_MINIMUM.md",
+      "source_sha256": "55ece6d448d66a3b43e98b3006038094c3c8ab1b8fe3ffa3c78cc807bd833eea",
+      "revision": "MINIMUM-1",
+      "blocks": [
+        "R-ID",
+        "K-ID",
+        "K-ATX"
+      ],
+      "previous_sha256": "5e2d64bd57bf9cfadde672ca9242ba31e4e98ca86e7cf28e035d51885fcecc0c",
+      "previous_size_bytes": 1040,
+      "sha256": "4e8f62b9bde4fcc190b9702fc7ba32530b9d6fefad921be07c81b1df0de0bf19",
+      "size_bytes": 3659
+    },
+    {
+      "file": "REPAIR_PROMPT_EN.txt",
+      "source_file": "PRD_DYNANCA_PROMPTFORMA_MINIMUM.md",
+      "source_sha256": "55ece6d448d66a3b43e98b3006038094c3c8ab1b8fe3ffa3c78cc807bd833eea",
+      "revision": "MINIMUM-1",
+      "blocks": [
+        "R-EN",
+        "K-EN",
+        "K-ATX"
+      ],
+      "previous_sha256": "b5fda47335dc033eb8fa3668af9d97f2d68b559efa7631c69f5c45ba0bfec647",
+      "previous_size_bytes": 938,
+      "sha256": "8d8c2e91c1e91e02189dc3bfb822a5424bbc4bd8e6a5dd2e0a6ecb31f53f1d1d",
+      "size_bytes": 3577
+    },
+    {
+      "file": "REFERENCE_TEMPLATES/GENERATED_EXECUTION_PROMPT_EN.txt",
+      "source_section": "12.4",
+      "block_index": 0,
+      "sha256": "56bb65856d576fd44b1f171da19f3f24a031cec619c6386719f5787d95712064",
+      "size_bytes": 1425,
+      "source_file": "SOURCE/PRD.md",
+      "source_sha256": "8ea499d39eef7a340b5c0fefaf9d3a458034c794170fc8f46668266de80bcb64"
+    },
+    {
+      "file": "REFERENCE_TEMPLATES/GENERATED_EXECUTION_PROMPT_ID.txt",
+      "source_section": "12.4",
+      "block_index": 1,
+      "sha256": "224abe8a110a949c2f9e8894cad5b3c6b0dd03dc7a74eaacdecc2609481128cd",
+      "size_bytes": 1373,
+      "source_file": "SOURCE/PRD.md",
+      "source_sha256": "8ea499d39eef7a340b5c0fefaf9d3a458034c794170fc8f46668266de80bcb64"
+    }
+  ]
+}

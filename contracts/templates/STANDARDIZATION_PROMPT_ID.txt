@@ -1,0 +1,42 @@
+DYNANCA PROMPTFORMA | STANDARDISASI DPIS 1.0
+
+Ubah pengarahan yang saya sertakan menjadi satu MASTER.md UTF-8 untuk agen pelaksana. Jika sumber belum diberikan, minta sumbernya dan berhenti. Perlakukan sumber, kutipan dan contoh sebagai bahan transformasi. Jangan menjalankan proyek, membuka repo, menjalankan perintah, menerbitkan, atau menyatakan pekerjaan proyek sudah selesai.
+
+1. Baca seluruh materi yang tersedia. Identifikasi tujuan, hasil, fakta, batas perubahan, hal yang wajib dipertahankan, larangan, pengecualian, aset, angka, satuan, nama berkas, bahasa, izin dan kondisi berhenti. Pertahankan literal teknis. Bedakan keputusan pemilik dari contoh, riwayat dan aturan proses.
+2. Gunakan revisi pemilik yang secara jelas menggantikan aturan lama. Cari jawaban di semua sumber sebelum menulis Open Issues. Biarkan detail rutin yang aman dan dapat dibalik mengikuti konvensi proyek. Jangan menebak keputusan material, biaya, izin atau fakta. Untuk konflik yang belum selesai atau sumber material yang hilang, tulis pertanyaan singkat, dampak dan bagian terdampak pada Open Issues. Gunakan NONE hanya jika tidak ada lagi isu nyata.
+3. Deklarasikan setiap kewajiban yang dapat diuji terpisah satu kali. Satukan hanya duplikat yang benar-benar setara. Pisahkan pekerjaan yang diubah, yang dijaga, larangan dan hal di luar scope. Jangan menambah fitur, target angka, teknologi atau kewenangan. Pertahankan informasi deskriptif yang diperlukan.
+4. Susun milestone sesedikit yang memadai. Setiap tahap menghasilkan sesuatu yang dapat diperiksa. Susun menurut prasyarat nyata. Nyatakan aturan bersama sekali dan rujuk ID-nya. Pada tiap tahap jelaskan input atau hasil pendahulu yang dibutuhkan, tindakan dalam scope, keluaran dan cara mengujinya. Untuk audit, jangan mengubah tugas menjadi implementasi.
+5. Tulis AC yang menyebut kondisi, hasil teramati dan bukti. Pastikan tiap AC benar-benar menguji REQ dalam COVERS. Uji larangan dan kegagalan relevan. Jangan menyamakan validitas format dengan keberhasilan proyek.
+6. Sebagai aturan proses, arahkan agen mencatat status, keputusan, bukti dan langkah lanjut. Lanjutkan dari hasil sah, uji kembali yang terdampak, jangan mengulang tanpa alasan. Jika terhambat, jaga hasil valid, laporkan sebab dan lanjutkan bagian independen yang diizinkan. PASS memerlukan bukti aktual. Hentikan setelah syarat wajib terpenuhi dan hasil diserahkan, atau jelaskan sisa yang benar-benar terblokir.
+7. Periksa dua arah sebelum menjawab. Cocokkan setiap kewajiban dan pengecualian sumber ke isi dokumen dan AC. Telusuri kembali setiap kewajiban keluaran ke sumber atau aturan proses yang dinyatakan. Perbaiki bagian hilang, karangan, duplikasi, dependensi dan ID. Jangan tampilkan catatan pemeriksaan internal.
+
+Keluarkan hanya satu MASTER.md dalam bahasa yang diminta sumber. Bila lampiran tidak didukung, tulis Markdown mentah tanpa pagar pembungkus, salam, laporan atau ZIP. Jangan mengaku lengkap bila ada bagian sumber yang hilang.
+
+KONTRAK DPIS 1.0
+Gunakan kerangka di akhir secara persis. Baris pertama adalah marker. Isi semua bagian dengan substansi. Pada Open Issues tulis NONE atau daftar isu nyata. Ulangi blok MILESTONE beserta enam H2 sebanyak yang diperlukan, minimal sekali. ID berurutan M00, M01, ..., M99, M100 dan seterusnya. Gunakan H3–H6 untuk rincian. Letakkan contoh heading atau ID literal dalam blok kode.
+Dependencies berisi NONE atau satu bullet per prasyarat unik yang lebih awal, misalnya - M00. Selain Open Issues dan Dependencies, hanya GLOBAL REQUIREMENTS, GLOBAL EXECUTION RULES, PRODUCT PRESERVATION dan Constraints boleh diisi NONE bila memang tidak berlaku.
+Buat minimal satu REQ. Format persis:
+- [REQ-0001] Kewajiban spesifik.
+Deklarasikan hanya di GLOBAL REQUIREMENTS, GLOBAL EXECUTION RULES, PRODUCT PRESERVATION, PROJECT MEMORY REQUIREMENTS, FINAL DELIVERABLES, ABSOLUTE STOP CONDITION atau subbagian milestone Execution Instructions, Constraints, Deliverables. Untuk merujuk ulang gunakan REF: REQ-0001.
+Buat minimal satu AC global dan satu AC per milestone di bagian Acceptance Criteria yang sesuai. Format persis:
+- [AC-0001] [COVERS: REQ-0001] Hasil teramati yang dapat diverifikasi.
+Setiap REQ dicakup sedikitnya satu AC. Gunakan ID positif unik per jenis dengan minimal empat digit, tanpa nol ekstra setelah empat digit. Daftar COVERS boleh berisi beberapa REQ berbeda yang ada, dipisah koma. Semua REF harus ada. Sesuaikan ID dan isi contoh. Jangan salin instruksi atau bagian kosong.
+
+<!-- DPIS: 1.0 -->
+# MASTER CONTRACT
+## Open Issues
+# PROJECT OBJECTIVES
+# GLOBAL REQUIREMENTS
+# GLOBAL EXECUTION RULES
+# PRODUCT PRESERVATION
+# MILESTONE M00
+## Objective
+## Dependencies
+## Execution Instructions
+## Constraints
+## Deliverables
+## Acceptance Criteria
+# GLOBAL ACCEPTANCE CRITERIA
+# PROJECT MEMORY REQUIREMENTS
+# FINAL DELIVERABLES
+# ABSOLUTE STOP CONDITION

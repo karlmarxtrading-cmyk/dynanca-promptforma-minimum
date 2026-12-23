@@ -1,0 +1,19 @@
+[
+  "Headline||Ubah prompt panjang menjadi paket kerja AI terstruktur.||Turn long prompts into structured AI execution packages.",
+  "Input||Tulis atau tempel prompt bebas, atau impor berkas .md atau .txt berformat UTF-8 hingga 10 MiB.||Type or paste a free-form prompt or import a UTF-8 .md or .txt file up to 10 MiB.",
+  "Compile||Pilih Pecah Menjadi Milestone. Periksa urutannya dan unduh kedua berkas.||Select Split into Milestones. Review the order and download both files.",
+  "Run||Ekstrak ZIP, lalu berikan isi TXT kepada agen AI yang dapat membaca berkas hasil ekstraksi.||Extract the ZIP and give the TXT prompt to an AI agent with access to the extracted files.",
+  "Language||Pilih ID atau EN sebelum memproses untuk menentukan bahasa petunjuk dalam paket. Bahasa sumber tetap sama.||Choose ID or EN before processing to set the language of the package instructions. The original text stays in its own language.",
+  "Review||Pengelompokan otomatis dapat keliru. Bandingkan milestone dengan teks sumber yang disertakan dalam ZIP.||Automatic grouping can make mistakes. Compare the milestones with the source included in the ZIP.",
+  "Drafts||Gunakan Draf lokal untuk menyimpan dan memuat kembali prompt di browser yang sama.||Use Local draft to save and restore your prompt in the same browser.",
+  "Internet||Koneksi diperlukan untuk memuat aplikasi. Isi prompt tetap di browser.||A connection is needed to load the app. Prompts stay in your browser.",
+  "Prompt Engineering||Instruksi yang jelas membantu AI memahami pekerjaan.||Clear instructions help AI understand the task.",
+  "Context Engineering||Sediakan konteks yang relevan pada waktu yang tepat.||Supply relevant context when it is needed.",
+  "Requirement Engineering||Nyatakan dan lacak setiap persyaratan agar tidak terlewat.||State and track requirements to reduce omissions.",
+  "Milestone Engineering||Pecah pekerjaan menjadi tahapan dengan hasil yang dapat diperiksa.||Divide work into stages with verifiable outcomes.",
+  "Dependency Management||Tahap yang bergantung pada tahap lain harus menunggu prasyaratnya.||Dependent stages must wait for their prerequisites.",
+  "Acceptance Criteria||Tentukan kondisi yang harus dipenuhi sebelum pekerjaan dianggap selesai.||Define what must be true before work is considered complete.",
+  "Persistent Project Memory||Simpan status, keputusan dan bukti agar agent dapat melanjutkan pekerjaan.||Record status, decisions and evidence so an agent can resume work.",
+  "Anti-Regression||Uji perubahan agar fungsi yang telah berjalan tidak rusak.||Test changes so existing working behavior is preserved.",
+  "Absolute Stop Condition||Hentikan iterasi ketika persyaratan penerimaan telah terpenuhi.||Stop iterating when the acceptance criteria have been met."
+]

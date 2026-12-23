@@ -1,0 +1,92 @@
+{
+  "_drafts-BQctDAAO.js": {
+    "file": "assets/drafts-BQctDAAO.js",
+    "name": "drafts",
+    "imports": [
+      "src/main.tsx"
+    ]
+  },
+  "src/Heavy.tsx": {
+    "file": "assets/Heavy-BScs_p0c.js",
+    "name": "Heavy",
+    "src": "src/Heavy.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "src/main.tsx",
+      "_drafts-BQctDAAO.js"
+    ],
+    "dynamicImports": [
+      "src/MarkdownPreview.tsx"
+    ],
+    "css": [
+      "assets/Heavy-Darjhh10.css"
+    ],
+    "assets": [
+      "assets/heavy.worker-Bi7wrK6b.js"
+    ]
+  },
+  "src/HeavyGuide.tsx": {
+    "file": "assets/HeavyGuide-DDfY1ZHr.js",
+    "name": "HeavyGuide",
+    "src": "src/HeavyGuide.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "src/main.tsx"
+    ]
+  },
+  "src/MarkdownPreview.tsx": {
+    "file": "assets/MarkdownPreview-C0qK2SOS.js",
+    "name": "MarkdownPreview",
+    "src": "src/MarkdownPreview.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "src/main.tsx"
+    ]
+  },
+  "src/Workspace.tsx": {
+    "file": "assets/Workspace-ELJw11Ct.js",
+    "name": "Workspace",
+    "src": "src/Workspace.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "src/main.tsx",
+      "_drafts-BQctDAAO.js"
+    ],
+    "css": [
+      "assets/Workspace-BeL-isRK.css"
+    ],
+    "assets": [
+      "assets/worker-tmHuHbaz.js"
+    ]
+  },
+  "src/main.tsx": {
+    "file": "assets/main-Cf1UB2SN.js",
+    "name": "main",
+    "src": "src/main.tsx",
+    "isEntry": true,
+    "dynamicImports": [
+      "src/Workspace.tsx",
+      "src/Heavy.tsx",
+      "src/HeavyGuide.tsx"
+    ],
+    "css": [
+      "assets/main-BIxDAOG1.css"
+    ]
+  },
+  "_worker_assets/worker-tmHuHbaz.js": {
+    "src": "src/worker.ts",
+    "file": "assets/worker-tmHuHbaz.js",
+    "isWorkerEntry": true,
+    "name": "worker",
+    "isDynamicEntry": false,
+    "isWorker": true
+  },
+  "_worker_assets/heavy.worker-Bi7wrK6b.js": {
+    "src": "src/heavy.worker.ts",
+    "file": "assets/heavy.worker-Bi7wrK6b.js",
+    "isWorkerEntry": true,
+    "name": "heavy.worker",
+    "isDynamicEntry": false,
+    "isWorker": true
+  }
+}

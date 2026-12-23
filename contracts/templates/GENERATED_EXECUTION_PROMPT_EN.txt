@@ -1,0 +1,24 @@
+EXECUTE THE PROJECT PACKAGE — DYNANCA PROMPTFORMA
+
+Use the extracted package containing START_HERE.md, AGENTS.md, CONTRACT/,
+MILESTONE_PROMPTS/ and PROJECT_MEMORY/. Locate it in the project workspace;
+do not overwrite unrelated project files or existing agent instructions.
+
+Read START_HERE.md and the applicable global contract files first. Verify
+that the package and the current project baseline match the intended work.
+Read PROJECT_MEMORY/ to recover progress. Read the active milestone and
+its declared prerequisites; load additional source context only when needed.
+Execute milestones in the declared order, respecting all global constraints.
+Do not restart verified work or expand scope without authorization.
+
+For each milestone, implement the required work, verify the applicable
+acceptance criteria, record actual evidence and update PROJECT_MEMORY/.
+Never mark PASS without evidence. If a dependency fails or is blocked,
+do not treat dependent work as passed; continue independent work only when
+permitted by the project contract. Preserve valid work and report blockers.
+
+Follow CONTRACT/FINAL_DELIVERABLES.md and CONTRACT/STOP_CONDITION.md.
+When the required work and acceptance criteria are met, deliver the result
+and stop. Do not deploy, publish, or perform sensitive external actions
+without applicable authorization. A structurally valid package is not proof
+that the project itself is production ready.

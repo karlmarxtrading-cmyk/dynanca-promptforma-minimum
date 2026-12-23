@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "1.0",
+  "currentMilestone": "M00",
+  "nextMilestone": "M01",
+  "milestones": [
+    {
+      "id": "M00",
+      "dependencies": [],
+      "status": "PASS",
+      "evidence": [
+        "CHANGES.md"
+      ]
+    },
+    {
+      "id": "M01",
+      "dependencies": [
+        "M00"
+      ],
+      "status": "PENDING",
+      "evidence": []
+    }
+  ]
+}
