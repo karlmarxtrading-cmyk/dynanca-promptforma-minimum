@@ -24,15 +24,23 @@ test("T001-004 T011 T013-016 golden ZIP", async () => {
   const p = r.product!;
   expect(p.registry.requirements).toHaveLength(10);
   expect(p.registry.acceptanceCriteria).toHaveLength(4);
-  expect(Object.keys(p.files)).toHaveLength(26);
+  expect(Object.keys(p.files)).toHaveLength(28);
   expect(dec(p.files["EXECUTION_PROMPT.txt"])).toBe(p.execution);
-  expect(p.execution.endsWith(t.GENERATED_EXECUTION_PROMPT_ID)).toBe(true);
+  const render = (template: string, files: Record<string, Uint8Array>) => {
+    const m = read(files, "MANIFEST.json");
+    return template
+      .replace("{sourceSha256}", m.sourceSha256)
+      .replace("{packageId}", m.packageId);
+  };
+  expect(p.execution).toBe(render(t.GENERATED_EXECUTION_PROMPT_ID, p.files));
   expect(p.execution).toContain("PAKET_PENGARAHAN.zip");
   expect(p.execution).toContain(
     "sourceSha256 = " + JSON.parse(dec(p.files["MANIFEST.json"])).sourceSha256,
   );
   expect(same(p.zip, (await compile(base)).product!.zip)).toBe(true);
-  expect(await hash(p.zip)).toMatchInlineSnapshot(
+  const v2 = fs.readFileSync("contracts/MINIMUM-2.zip");
+  expect(await verify(v2, unzipSync(v2))).toBe(await hash(v2));
+  expect(await hash(v2)).toMatchInlineSnapshot(
     `"2b6161eb98dce07a1cfef125dd19326e073e3a77a7e8304c7acdafa6de2aacbe"`,
   );
   // Keep the 1.0.1 baseline frozen. 1.1.0 adds bilingual recovery and
@@ -41,12 +49,24 @@ test("T001-004 T011 T013-016 golden ZIP", async () => {
   const historical = unzipSync(originalZip);
   expect(await verify(originalZip, historical)).toBe(await hash(originalZip));
   expect(read(historical, "MANIFEST.json").compilerVersion).toBe("1.0.1");
-  expect(read(p.files, "MANIFEST.json").compilerVersion).toBe("1.1.0");
-  expect(Object.keys(p.files).sort()).toEqual(Object.keys(historical).sort());
+  expect(read(p.files, "MANIFEST.json").compilerVersion).toBe("3.0.0");
+  expect(Object.keys(p.files).sort()).toEqual(
+    [
+      ...Object.keys(historical),
+      "CONTEXT/CORE.md",
+      "VALIDATION/READ_PLAN.json",
+    ].sort(),
+  );
   for (const [path, bytes] of Object.entries(historical)) {
     if (
       [
         "AGENTS.md",
+        "EXECUTION_PROMPT.txt",
+        "VALIDATION/SOURCE_MAP.json",
+        "PROJECT_MEMORY/MILESTONE_STATUS.json",
+        "PROJECT_MEMORY/CURRENT_STATE.md",
+        "MILESTONE_PROMPTS/M00.md",
+        "MILESTONE_PROMPTS/M01.md",
         "START_HERE.md",
         "MANIFEST.json",
         "SOURCE/SHA256SUMS",
@@ -59,10 +79,16 @@ test("T001-004 T011 T013-016 golden ZIP", async () => {
   }
   expect(
     same(
-      p.files["EXECUTION_PROMPT.txt"],
+      historical["EXECUTION_PROMPT.txt"],
       fs.readFileSync("contracts/PROMPT_EKSEKUSI.txt"),
     ),
   ).toBe(true);
+  for (const id of ["M00", "M01"]) {
+    const path = msPath(id);
+    expect(dec(p.files[path]).split("\n\n---\n\n")[0]).toBe(
+      dec(historical[path]).split("\n\n---\n\n")[0],
+    );
+  }
   for (const kind of ["txt", "paste"] as const) {
     const s =
       "\ufeff" +
@@ -79,7 +105,8 @@ test("T001-004 T011 T013-016 golden ZIP", async () => {
     });
     expect(rr.diagnostics.map((d) => d.code)).toContain("DPIS-015");
     expect(
-      rr.product!.execution.endsWith(t.GENERATED_EXECUTION_PROMPT_EN),
+      rr.product!.execution ===
+        render(t.GENERATED_EXECUTION_PROMPT_EN, rr.product!.files),
     ).toBe(true);
     expect(dec(rr.product!.files["EXECUTION_PROMPT.txt"])).toBe(
       rr.product!.execution,

@@ -564,10 +564,10 @@ export function Workspace({ active }: { active: boolean }) {
                 <p className="notice">
                   {product.noteCount}{" "}
                   {t(
-                    "catatan klarifikasi disertakan dalam paket.",
+                    "catatan klarifikasi atau anggaran disertakan dalam paket.",
                     product.noteCount === 1
-                      ? "clarification note included in the package."
-                      : "clarification notes included in the package.",
+                      ? "clarification or budget note included in the package."
+                      : "clarification or budget notes included in the package.",
                   )}
                 </p>
               )}

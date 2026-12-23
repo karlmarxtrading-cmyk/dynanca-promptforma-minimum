@@ -147,10 +147,13 @@ export const budgetSchema = z.object({
   warnings: z.array(mId),
 });
 export const manifestSchema = z.object({
-  packageVersion: z.literal("1.0"),
+  packageVersion: z.enum(["1.0", "3.0"]),
+  mode: z.literal("HEAVY").optional(),
+  packageId: sha.optional(),
+  session: z.record(z.string(), z.unknown()).optional(),
   dpisVersion: z.literal("1.0"),
-  compilerVersion: z.enum(["1.0.0", "1.0.1", "1.1.0"]),
-  templateVersion: z.literal("1.0"),
+  compilerVersion: z.enum(["1.0.0", "1.0.1", "1.1.0", "3.0.0"]),
+  templateVersion: z.enum(["1.0", "3.0"]),
   tokenizer: z.literal(tokenizer),
   config: z.object({
     lang: z.enum(["ID", "EN"]),

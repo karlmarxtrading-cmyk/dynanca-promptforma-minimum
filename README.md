@@ -1,4 +1,4 @@
-# DYNANCA PromptForma Web · MINIMUM-1
+# DYNANCA PromptForma Web · MINIMUM-3
 
 Kandidat publik berbasis aplikasi 1.1.0. Buka **/workspace** untuk LIGHT atau **/workspace/heavy** untuk HEAVY. Halaman awal mengarahkan Anda ke LIGHT. Keduanya dapat digunakan tanpa akun. Pemrosesan dokumen berlangsung di browser. Penerimaan mutu prompt masih menunggu evaluasi model dan peninjauan independen.
 
@@ -25,7 +25,7 @@ DPIS 1.0 adalah kontrak input internal DYNANCA. OpenAI, GitHub dan industri tida
 
 Compiler HEAVY 1.1.0 menggunakan [format paket 1.0](contracts/PACKAGE.md) dan [template eksekusi 1.0](contracts/templates). Aplikasi membaca kembali ZIP di browser, memeriksa struktur, integritas dan hubungan antarberkas sebelum menawarkan unduhan. Batas paket adalah 10.000 entri dan 100 MiB sebelum kompresi. Dokumen sangat padat bisa mencapai batas pemrosesan lebih awal. Hash membuktikan kecocokan byte. Tinjau sendiri makna, ketuntasan persyaratan, dan referensi eksternal.
 
-Letakkan `PAKET_PENGARAHAN.zip` dan `PROMPT_EKSEKUSI.txt` di ruang kerja yang bisa dibaca agen. Berikan isi TXT kepada agen dan cocokkan `sourceSha256` dengan manifest. Ekstrak di subfolder kosong agar instruksi proyek tidak tertimpa. Dalam HEAVY, semua milestone mulai sebagai `PENDING`. Agen memperbarui status, keputusan dan bukti dalam `PROJECT_MEMORY/`. Gunakan salinan yang diperbarui saat melanjutkan sesi. PromptForma tidak menjalankan pekerjaan tersebut.
+Berikan kedua unduhan kepada agen. Ekstrak di direktori terpisah. Verifikasi jalur, identitas paket, sumber, SHA256SUMS serta kecocokan TXT. Ikuti START_HERE.md. Simpan benih PROJECT_MEMORY tetap utuh. Salin sekali ke .promptforma/<packageId>/ privat dalam ruang kerja terpisah dari arsip dan public/. Catat versi, bukti dan keputusan secara atomik di sana. Gunakan kembali bukti sah dari revisi yang sama. Batas peringatan bawaan HEAVY 8.192 token dan LIGHT 4.096 token. Lampiran wajib tetap harus dibaca dan dihitung terpisah. Lihat [panduan](docs/INSTALL.md).
 
 
 ### Draf dan privasi

@@ -55,9 +55,18 @@ async function open(
   expect(files["EXECUTION_PROMPT.txt"]).toEqual(result.txt);
   expect(txt).toContain(manifest.sourceSha256);
   expect(txt).toContain("PAKET_PENGARAHAN.zip");
-  expect(txt).toContain(order.map((id) => id + ".md").join(" → "));
+  expect(txt).toContain("START_HERE.md");
+  expect(txt).toContain(manifest.packageId);
+  expect(dec(files["START_HERE.md"])).toContain(
+    order.map((id) => id + ".md").join(" → "),
+  );
   expect(txt).not.toMatch(/MASTER\.md|DPIS|PROJECT_MEMORY|deploy|PRD/);
-  expect(Object.keys(files)).toHaveLength(5 + order.length);
+  expect(Object.keys(files)).toHaveLength(9 + order.length);
+  expect(manifest.files).toEqual(
+    Object.keys(files)
+      .sort()
+      .map((path) => ({ path, size: files[path].length })),
+  );
   const prompts = order.map((id) => dec(files[msPath(id)]));
   expect(prompts.every((s) => s.includes("../GLOBAL_INSTRUCTIONS.md"))).toBe(
     true,

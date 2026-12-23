@@ -1,4 +1,12 @@
 import { unzipSync, zipSync } from "fflate";
+import {
+  footerText,
+  identity,
+  handoff,
+  sessionPolicy,
+  readPlan,
+} from "./session";
+import { route, accounting } from "./reading";
 import { z } from "zod";
 import {
   dec,
@@ -312,6 +320,7 @@ export async function verify(
   zip: Uint8Array,
   expected: Files,
   execution?: string,
+  measure?: (text: string) => number,
 ) {
   const files = extract(zip, expected),
     { manifest: m, tails, requirements, criteria } = inspectSlices(files);
@@ -339,7 +348,33 @@ export async function verify(
     graph,
   ];
   const contextDocs = [...globalDocs, ...m.order.map(msPath)];
+  const modern = m.packageVersion === "3.0";
+  if (!modern)
+    ensure(
+      m.compilerVersion !== "3.0.0" &&
+        m.templateVersion === "1.0" &&
+        !m.packageId &&
+        !m.mode &&
+        !m.session,
+    );
+  const modernInfo = modern
+    ? route(
+        m.config.lang,
+        files,
+        traceSchema.parse(read(files, trace)),
+        m.order,
+        dec(files[validation]).match(/^DPIS-016 \|/gm)?.length ?? 0,
+      )
+    : null;
   const required = [
+    ...(modernInfo
+      ? [
+          readPlan,
+          ...Object.keys(modernInfo.generated).filter(
+            (p) => !globalDocs.includes(p),
+          ),
+        ]
+      : []),
     ...contextDocs,
     man,
     mapping,
@@ -396,17 +431,44 @@ export async function verify(
     );
   }
   const instructions = dec(files[prompt]);
-  const lines = instructions.split("\n");
-  ensure(
-    (execution === undefined || same(enc(execution), files[prompt])) &&
-      lines[0].includes("PAKET_PENGARAHAN.zip") &&
-      lines[1] === "sourceSha256 = " + m.sourceSha256 &&
-      lines[2] ===
-        "Milestone · M00" +
-          (m.order.length > 1 ? " → " + m.order.at(-1) : "") &&
-      instructions.includes(start) &&
-      instructions.includes(agents),
-  );
+  if (modern) {
+    const id = await identity(
+      "HEAVY",
+      m.config,
+      m.sourceSha256,
+      m.originalSha256,
+    );
+    ensure(
+      m.mode === "HEAVY" &&
+        m.compilerVersion === "3.0.0" &&
+        m.templateVersion === "3.0" &&
+        id === m.packageId &&
+        same(json(m.session), json(sessionPolicy)) &&
+        same(
+          json(read(files, status)),
+          json({
+            ...initialSchema.parse(read(files, status)),
+            packageId: id,
+            sourceSha256: m.sourceSha256,
+            ...sessionPolicy,
+          }),
+        ) &&
+        instructions === handoff(m.config.lang, "HEAVY", m.sourceSha256, id) &&
+        (execution === undefined || execution === instructions),
+    );
+  } else {
+    const lines = instructions.split("\n");
+    ensure(
+      (execution === undefined || same(enc(execution), files[prompt])) &&
+        lines[0].includes("PAKET_PENGARAHAN.zip") &&
+        lines[1] === "sourceSha256 = " + m.sourceSha256 &&
+        lines[2] ===
+          "Milestone · M00" +
+            (m.order.length > 1 ? " → " + m.order.at(-1) : "") &&
+        instructions.includes(start) &&
+        instructions.includes(agents),
+    );
+  }
   const summary = dec(files[validation]);
   const stateText = dec(files[current]);
   const warnings = summary.match(/^DPIS-01[56] \|/gm)?.length ?? 0;
@@ -443,8 +505,29 @@ export async function verify(
         ),
     );
   }
-  checkLinks(dec(files[start]), [prompt, agents, status, msPath("M00")]);
-  checkLinks(dec(files[agents]), [...paths, current, status, graph]);
+  if (modernInfo) {
+    for (const [k, v] of Object.entries(modernInfo.generated))
+      ensure(same(v, files[k]));
+    ensure(same(json(modernInfo.plan), files[readPlan]) && !!m.config.target);
+    ensure(
+      same(
+        json(
+          accounting(
+            files,
+            modernInfo,
+            files[m.sourcePath],
+            m.config.target!,
+            undefined,
+            measure,
+          ),
+        ),
+        files[budget],
+      ),
+    );
+  } else {
+    checkLinks(dec(files[start]), [prompt, agents, status, msPath("M00")]);
+    checkLinks(dec(files[agents]), [...paths, current, status, graph]);
+  }
   const g = graphSchema.parse(read(files, graph)),
     state = initialSchema.parse(read(files, status)),
     b = budgetSchema.parse(read(files, budget));
@@ -456,9 +539,10 @@ export async function verify(
       b.source > 0 &&
       (summary.match(/^DPIS-015 \|/gm)?.length ?? 0) === b.warnings.length &&
       Object.keys(b.effective).length === m.order.length &&
-      Object.keys(b.files).length === contextDocs.length &&
-      contextDocs.every((path) => b.files[path] > 0) &&
-      b.global === globalDocs.reduce((n, path) => n + b.files[path], 0),
+      (modern ||
+        (Object.keys(b.files).length === contextDocs.length &&
+          contextDocs.every((path) => b.files[path] > 0) &&
+          b.global === globalDocs.reduce((n, path) => n + b.files[path], 0))),
   );
   const previous = new Set<string>();
   let edge = 0,
@@ -472,14 +556,18 @@ export async function verify(
     );
     const path = msPath(id);
     const footer = dec(files[path].subarray(tails.get(path)!.byteStart));
-    checkLinks(footer, [agents, status, ...dependencies.map(msPath)], true);
+    if (modern)
+      ensure(footer === "\n\n---\n\n" + footerText(m.config.lang, id) + "\n");
+    else
+      checkLinks(footer, [agents, status, ...dependencies.map(msPath)], true);
     let cost = b.global + b.files[path];
     for (const dep of dependencies) {
       const e = g.edges[edge++];
       ensure(previous.has(dep) && e?.from === dep && e.to === id);
       cost += b.files[msPath(dep)];
     }
-    ensure(b.effective[id] === cost);
+    if (modern) cost = b.effective[id];
+    else ensure(b.effective[id] === cost);
     if (b.target !== null && cost > b.target)
       ensure(b.warnings[warning++] === id);
     previous.add(id);

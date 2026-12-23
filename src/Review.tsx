@@ -101,8 +101,8 @@ export function Review({ p }: { p: Product }) {
         </Pages>
         <small>
           {t(
-            "Estimasi bergantung pada tokenizer. Konteks efektif mencakup berkas global, template, milestone dan prasyarat. Sisakan ruang untuk memori terisi, instruksi sistem, kode proyek, hasil alat, riwayat dan jawaban AI.",
-            "Estimates depend on the tokenizer. Effective context includes global files, templates, the milestone and prerequisites. Allow room for populated memory, system instructions, project code, tool output, history and AI replies.",
+            "Estimasi bergantung pada tokenizer. Konteks efektif menjumlahkan berkas rencana baca tahap aktif. Anggarkan lampiran terpisah. Sisakan ruang untuk memori terisi, instruksi sistem, kode proyek, hasil alat, riwayat dan jawaban AI.",
+            "Estimates depend on the tokenizer. Effective context totals files in the active read plan. Budget separately for attachments. Allow room for populated memory, system instructions, project code, tool output, history and AI replies.",
           )}
         </small>
         <details>

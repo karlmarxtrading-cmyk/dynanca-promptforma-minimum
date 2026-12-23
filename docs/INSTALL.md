@@ -1,4 +1,4 @@
-# Pemasangan dan pemulihan · MINIMUM-1
+# Pemasangan dan pemulihan · MINIMUM-3
 
 Kandidat teknis. Publikasi memerlukan persetujuan tersendiri. Gunakan direktori rilis baru di luar document root dan pastikan SHA-256 arsip sama dengan berkas pendampingnya. Ekstrak tanpa menimpa instalasi lama.
 
@@ -43,4 +43,14 @@ Catat versi rilis, hash arsip, jalur rilis aktif, konfigurasi lokal, vendor, ase
 
 Jika pemeriksaan gagal, hentikan perpindahan. Pada lingkungan yang diizinkan, kembalikan penunjuk rilis ke direktori sebelumnya secara utuh, pulihkan konfigurasi dan vendor pasangannya, bangun ulang cache konfigurasi bila perlu, segarkan proses PHP dan muat ulang browser. Bandingkan manifest dan Worker dengan catatan rilis tersebut. Jalankan ulang pemeriksaan sesuai perilaku rilis yang dipulihkan. Simpan bukti kegagalan untuk diperbaiki sebelum mencoba lagi.
 
-Kembali ke versi akun memerlukan APP_KEY lama, konfigurasi auth dan sesi terdahulu, driver PostgreSQL, layanan database beserta data dan skema yang sesuai. Verifikasi ketersediaannya terlebih dahulu. Uji sintetis lokal hanya membuktikan mekanisme pergantian rilis. Tidak ada perubahan lalu lintas atau pemulihan data produksi dalam prosedur uji ini.
+## Laravel Cloud setelah persetujuan publikasi
+
+Catat commit dan deployment aktif MINIMUM-2, versi PHP, ekstensi, konfigurasi tanpa nilai rahasia, hash manifest dan seluruh aset. Gunakan organisasi, lingkungan, anggaran dan satu instans yang sudah disetujui pemilik. Periksa pengaturan deploy otomatis sebelum menerbitkan commit. Jangan menambah layanan. Pertahankan APP_KEY yang berlaku. Lewati pembuatan kunci di atas saat memperbarui. Cocokkan PHP dan Composer dengan lockfile. Gunakan public/ sebagai document root, HTTPS dan APP_DEBUG=false. Tidak diperlukan migrasi.
+
+Jalankan composer install --no-dev --prefer-dist --no-interaction --optimize-autoloader dan composer check-platform-reqs --no-dev. Gunakan aset terverifikasi dalam rilis, atau bangun ulang dari lockfile dengan npm ci, node contracts/templates/generate.mjs --check dan npm run build. Cocokkan hash setiap aset serta manifest sebelum mengalihkan trafik. Bangun cache konfigurasi sesudah variabel tersedia. Jangan mencampur aset dua revisi.
+
+Sebelum dan sesudah pergantian, uji HTTPS, pemeriksaan setelah instalasi di atas, respons 200 JS dan CSS, pemuatan dua Worker, CSP, draf sintetis, kedua bahasa, dan kecocokan byte TXT di ZIP dari sesi baru tanpa cache. Pastikan versi 3.0 dan READ_PLAN pada kandidat. Jika salah satu jalur gagal, Worker lama termuat, ada kebocoran data atau aset tidak cocok, hentikan peluncuran. Pulihkan deployment MINIMUM-2 lengkap beserta konfigurasi dan aset yang dicatat. Periksa kembali kedua workspace dan hash ekspor kontrol lama sebelum membuka trafik.
+
+## Melanjutkan pekerjaan agen
+
+Verifikasi ZIP versi lama di lokasi terpisah dengan checksum dan TXT asal. Pertahankan setiap catatan aktif. Cocokkan sumber, versi, keputusan dan bukti sebelum memindahkan hasil terverifikasi ke sesi baru. Jangan menggabungkan kemajuan dua packageId atau dua workspace secara otomatis. Untuk 3.0 simpan seed tetap utuh. Pada salinan privat kunci pembaruan, cocokkan revisi, tulis sementara, simpan cadangan sah dan ganti secara atomik. Bila terjadi benturan, baca revisi terbaru dan rekonsiliasi bukti. Bila interupsi, pulihkan catatan sah terakhir. Buka ulang hanya kewajiban dan turunan yang buktinya tidak cocok. Perintah baca penuh berlaku kembali bila konteks hilang.
