@@ -32,6 +32,13 @@ export function reviewNotes(source: string, plan: Plan, lang: Lang) {
     const group = messages.get(owner) ?? new Set<string>();
     // Bound repetitive notes separately from the lossless source.
     if (group.size < 8) group.add(note);
+    else if (!group.has(note))
+      group.add(
+        t(
+          "Catatan dibatasi. Periksa bagian lengkap.",
+          "Notes capped. Review the full section.",
+        ),
+      );
     messages.set(owner, group);
   }
   for (const issue of plan.issues ?? [])

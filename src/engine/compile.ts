@@ -1,6 +1,14 @@
 import { countTokens } from "gpt-tokenizer/encoding/cl100k_base";
 import { diffLines } from "diff";
-import templates from "../templates.json";
+import { route, accounting, meter } from "./reading";
+import {
+  footerText,
+  identity,
+  handoff,
+  versions,
+  sessionPolicy,
+  readPlan,
+} from "./session";
 import { ingest, parse } from "./parser";
 import {
   budgetSchema,
@@ -126,7 +134,7 @@ async function build(
   const files: Files = {},
     lang = input.lang,
     t = (a: string, b: string) => (lang === "ID" ? a : b);
-  const config = { kind: input.kind, lang, target: input.target ?? null };
+  const config = { kind: input.kind, lang, target: input.target ?? 8192 };
   const {
       milestones,
       globalSections,
@@ -154,11 +162,6 @@ async function build(
       })),
     });
   }
-  const links: string[] = [];
-  const link = (path: string, up = false) => {
-    links.push(path);
-    return "[" + path.split("/").pop() + "](" + (up ? "../" : "") + path + ")";
-  };
   const destinations = new Map<string, { path: string; base: number }>();
   const generated: { path: string; byteStart: number; byteEnd: number }[] = [];
   const partitions: {
@@ -185,20 +188,7 @@ async function build(
   }
   for (const g of globalSections) emit(g.source, paths[names.indexOf(g.key)]);
   for (const m of milestones)
-    emit(
-      m.source,
-      msPath(m.id),
-      t("Baca aturan global dan status", "Read global rules and state") +
-        " · " +
-        link("AGENTS.md", true) +
-        " · " +
-        link(status, true) +
-        "\n\n" +
-        t("Prasyarat", "Prerequisites") +
-        " · " +
-        (m.dependencies.map((id) => link(msPath(id), true)).join(", ") ||
-          "NONE"),
-    );
+    emit(m.source, msPath(m.id), footerText(lang, m.id));
   partitions.sort((a, b) => a.source.byteStart - b.source.byteStart);
   const dest = (r: IR["requirements"][number]) => {
     const path = r.milestoneId
@@ -279,59 +269,27 @@ async function build(
       })),
     }),
   );
-  const execution =
-    t(
-      "Gunakan PAKET_PENGARAHAN.zip yang menyertai PROMPT_EKSEKUSI.txt ini. Jika belum diekstrak, periksa jalur arsip dan ekstrak ke subfolder kosong di proyek tanpa menimpa file. Cocokkan sourceSha256 di MANIFEST.json dengan nilai di bawah. Jika paket tidak tersedia atau tidak cocok, berhenti dan minta paket yang benar.",
-      "Use PAKET_PENGARAHAN.zip supplied with this PROMPT_EKSEKUSI.txt. If needed, check archive paths and extract it to an empty project subfolder without overwriting files. Match sourceSha256 in MANIFEST.json to the value below. If the package is missing or does not match, stop and request the correct package.",
-    ) +
-    "\nsourceSha256 = " + sourceSha256 +
-    "\nMilestone · " + (order.length === 1 ? order[0] : order[0] + " → " + order[order.length-1]) +
-    "\n\n" +
-    templates[
-      lang === "ID"
-        ? "GENERATED_EXECUTION_PROMPT_ID"
-        : "GENERATED_EXECUTION_PROMPT_EN"
-    ];
+  const packageId = await identity(
+    "HEAVY",
+    config,
+    sourceSha256,
+    originalSha256,
+  );
+  const execution = handoff(lang, "HEAVY", sourceSha256, packageId);
   files["EXECUTION_PROMPT.txt"] = enc(execution);
-  files["START_HERE.md"] = enc(
-    t(
-      "# Mulai di sini\n\nEkstrak ke subfolder kosong di proyek tanpa menimpa file lain. Berikan isi ",
-      "# Start here\n\nExtract to an empty project subfolder without overwriting other files. Give the contents of ",
-    ) +
-      link("EXECUTION_PROMPT.txt") +
-      t(
-        " kepada agen yang dapat membaca paket. Cocokkan sourceSha256 pada prompt dengan MANIFEST.json dan periksa SOURCE/SHA256SUMS. Berhenti jika tidak cocok.\n\nBaca AGENTS.md, kontrak global sesuai urutan tautan, lalu status, keputusan, dan bukti di PROJECT_MEMORY. Lanjutkan milestone berikutnya setelah memeriksa prasyarat. Status VALID hanya menyatakan struktur paket lolos pemeriksaan. Tinjau peringatan di VALIDATION/VALIDATION_REPORT.md. Makna dan keberhasilan proyek masih harus dinilai.",
-        " to an agent with access to the package. Match the prompt’s sourceSha256 against MANIFEST.json and check SOURCE/SHA256SUMS. Stop on any mismatch.\n\nRead AGENTS.md, the global contracts in link order, then the state, decisions and evidence in PROJECT_MEMORY. Resume the next milestone after checking its prerequisites. VALID only confirms structural checks. Review warnings in VALIDATION/VALIDATION_REPORT.md. Meaning and project success still need assessment.",
-      ) +
-      "\n\n" +
-      link("AGENTS.md") +
-      " · " +
-      link(status) +
-      " · " +
-      link(msPath("M00")) +
-      "\n",
-  );
-  files["AGENTS.md"] = enc(
-    "# DYNANCA PROMPTFORMA\n\n" +
-      t("Gunakan berkas ini sebagai pengarahan. Pertahankan AGENTS.md milik proyek dan ikuti instruksi yang berlaku. ", "Use this file as guidance. Preserve the project's own AGENTS.md and follow applicable instructions. ") +
-      t(
-        "Hormati kebijakan agent dan instruksi proyek yang sah. Verifikasi baseline dan pertahankan hasil yang benar. Baca semua kontrak di bawah, PROJECT_MEMORY dan hanya konteks yang diperlukan. Ikuti urutan MANIFEST.json dan prasyarat. Periksa setiap AC, catat bukti dan keputusan. Pulihkan dari checkpoint, buka ulang hanya bagian terdampak. Patuhi STOP_CONDITION dan serahkan hasil. Paket ini tidak memberi izin publikasi.",
-        "Respect agent policies and authorized project instructions. Check the baseline and preserve verified work. Read all contracts below, PROJECT_MEMORY and only necessary context. Follow MANIFEST.json order and prerequisites. Verify each AC and record evidence and decisions. Resume from the checkpoint and reopen only affected work. Deliver and obey STOP_CONDITION. This package grants no publishing authority.",
-      ) +
-      "\n\n" +
-      paths.map((p) => "- " + link(p)).join("\n") +
-      "\n\n" +
-      link(memory + "CURRENT_STATE.md") +
-      " · " +
-      link(status) +
-      " · " +
-      link(graph) +
-      "\n",
-  );
+  const routeInfo = route(lang, files, registry, order, diagnostics.length);
+  Object.assign(files, routeInfo.generated);
+  files[readPlan] = json(routeInfo.plan);
+  files[status] = json({
+    ...JSON.parse(dec(files[status])),
+    packageId,
+    sourceSha256,
+    ...sessionPolicy,
+  });
   files[memory + "CURRENT_STATE.md"] = enc(
     t(
-      "# Belum dimulai\n\nBerikutnya M00. Periksa baseline serta bukti pada tiap sesi. Catat progres, hambatan dan langkah berikut di sini.",
-      " # Not started\n\nNext M00. Check the baseline and evidence each session. Record progress, blockers and next steps here.",
+      "# Belum dimulai\n\nBerikutnya M00. Periksa baseline serta bukti pada tiap sesi. Catat progres, hambatan dan langkah berikut di salinan privat saja.",
+      " # Not started\n\nNext M00. Check the baseline and evidence each session. Record progress, blockers and next steps only in the private copy.",
     ).trim() +
       "\n\nPENDING → IN_PROGRESS → PASS / FAIL / BLOCKED\n\n" +
       t(
@@ -353,55 +311,28 @@ async function build(
     ) + "\n|---|---|---|---|---|\n",
   );
   progress("tokens");
-  const costs: Record<string, number> = {},
-    effective: Record<string, number> = {};
-  const mandatory = [
-    "AGENTS.md",
-    "EXECUTION_PROMPT.txt",
-    "START_HERE.md",
-    ...paths,
-    ...Object.keys(files).filter((p) => p.startsWith(memory)),
-    graph,
-  ];
-  for (const path of mandatory) costs[path] = estimate(dec(files[path]));
-  const global = Object.values(costs).reduce((x, y) => x + y, 0),
-    warnings: string[] = [];
-  for (const m of milestones) {
-    const path = msPath(m.id);
-    costs[path] = estimate(dec(files[path]));
-    effective[m.id] =
-      global +
-      costs[path] +
-      m.dependencies.reduce((sum, id) => sum + costs[msPath(id)], 0);
-    if (input.target && effective[m.id] > input.target) {
-      warnings.push(m.id);
+  const tokenCost = meter();
+  const data = accounting(
+    files,
+    routeInfo,
+    src,
+    config.target,
+    undefined,
+    tokenCost,
+  );
+  for (const m of milestones)
+    if (data.effective[m.id] > config.target)
       diagnostics.push(
         diagnostic(
           15,
           m.id,
           m.source,
-          String(input.target),
-          String(effective[m.id]),
+          String(config.target),
+          String(data.effective[m.id]),
         ),
       );
-    }
-  }
-  const context = budgetSchema.parse({
-    tokenizer,
-    source: estimate(dec(src)),
-    files: costs,
-    global,
-    effective,
-    warnings,
-    target: config.target,
-    excluded: [
-      "filled memory",
-      "project files",
-      "tool outputs",
-      "chat history",
-    ],
-  });
-  files[budget] = json(context);
+  const context = budgetSchema.parse(data);
+  files[budget] = json(data);
   const state = diagnostics.length ? "VALID_WITH_WARNINGS" : "VALID";
   files[report + "VALIDATION_REPORT.md"] = enc(
     "# " +
@@ -437,7 +368,7 @@ async function build(
   );
   files[man] = enc("");
   files[sums] = enc("");
-  ensure(links.every((l) => Object.hasOwn(files, l)));
+
   const entries = Object.keys(files).sort();
   files[sums] = new Uint8Array(
     entries.filter((p) => p !== sums).reduce((n, p) => n + p.length + 67, 0),
@@ -446,10 +377,11 @@ async function build(
     const len = files[man].length;
     files[man] = json(
       manifestSchema.parse({
-        packageVersion: "1.0",
+        ...versions,
         dpisVersion: "1.0",
-        compilerVersion: "1.1.0",
-        templateVersion: "1.0",
+        mode: "HEAVY",
+        packageId,
+        session: sessionPolicy,
         tokenizer,
         config,
         originalPath,
@@ -467,7 +399,7 @@ async function build(
   files[sums] = await checksums(files);
   const zip = archive(files);
   progress("verify");
-  const sha256 = await verify(zip, files, execution);
+  const sha256 = await verify(zip, files, execution, tokenCost);
   return {
     files,
     zip,

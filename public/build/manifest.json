@@ -1,19 +1,19 @@
 {
-  "_drafts-BQctDAAO.js": {
-    "file": "assets/drafts-BQctDAAO.js",
+  "_drafts-D-kqvPBJ.js": {
+    "file": "assets/drafts-D-kqvPBJ.js",
     "name": "drafts",
     "imports": [
       "src/main.tsx"
     ]
   },
   "src/Heavy.tsx": {
-    "file": "assets/Heavy-BScs_p0c.js",
+    "file": "assets/Heavy-B_C0-7RE.js",
     "name": "Heavy",
     "src": "src/Heavy.tsx",
     "isDynamicEntry": true,
     "imports": [
       "src/main.tsx",
-      "_drafts-BQctDAAO.js"
+      "_drafts-D-kqvPBJ.js"
     ],
     "dynamicImports": [
       "src/MarkdownPreview.tsx"
@@ -22,11 +22,11 @@
       "assets/Heavy-Darjhh10.css"
     ],
     "assets": [
-      "assets/heavy.worker-Bi7wrK6b.js"
+      "assets/heavy.worker-xFleIqql.js"
     ]
   },
   "src/HeavyGuide.tsx": {
-    "file": "assets/HeavyGuide-DDfY1ZHr.js",
+    "file": "assets/HeavyGuide-DSfHnbUW.js",
     "name": "HeavyGuide",
     "src": "src/HeavyGuide.tsx",
     "isDynamicEntry": true,
@@ -35,7 +35,7 @@
     ]
   },
   "src/MarkdownPreview.tsx": {
-    "file": "assets/MarkdownPreview-C0qK2SOS.js",
+    "file": "assets/MarkdownPreview-C1Q8FEme.js",
     "name": "MarkdownPreview",
     "src": "src/MarkdownPreview.tsx",
     "isDynamicEntry": true,
@@ -44,23 +44,23 @@
     ]
   },
   "src/Workspace.tsx": {
-    "file": "assets/Workspace-ELJw11Ct.js",
+    "file": "assets/Workspace-Cf4XS5fC.js",
     "name": "Workspace",
     "src": "src/Workspace.tsx",
     "isDynamicEntry": true,
     "imports": [
       "src/main.tsx",
-      "_drafts-BQctDAAO.js"
+      "_drafts-D-kqvPBJ.js"
     ],
     "css": [
       "assets/Workspace-BeL-isRK.css"
     ],
     "assets": [
-      "assets/worker-tmHuHbaz.js"
+      "assets/worker-C0ZZVSAR.js"
     ]
   },
   "src/main.tsx": {
-    "file": "assets/main-Cf1UB2SN.js",
+    "file": "assets/main-DR450TRn.js",
     "name": "main",
     "src": "src/main.tsx",
     "isEntry": true,
@@ -73,17 +73,17 @@
       "assets/main-BIxDAOG1.css"
     ]
   },
-  "_worker_assets/worker-tmHuHbaz.js": {
+  "_worker_assets/worker-C0ZZVSAR.js": {
     "src": "src/worker.ts",
-    "file": "assets/worker-tmHuHbaz.js",
+    "file": "assets/worker-C0ZZVSAR.js",
     "isWorkerEntry": true,
     "name": "worker",
     "isDynamicEntry": false,
     "isWorker": true
   },
-  "_worker_assets/heavy.worker-Bi7wrK6b.js": {
+  "_worker_assets/heavy.worker-xFleIqql.js": {
     "src": "src/heavy.worker.ts",
-    "file": "assets/heavy.worker-Bi7wrK6b.js",
+    "file": "assets/heavy.worker-xFleIqql.js",
     "isWorkerEntry": true,
     "name": "heavy.worker",
     "isDynamicEntry": false,

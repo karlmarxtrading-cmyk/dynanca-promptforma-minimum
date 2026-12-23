@@ -120,8 +120,8 @@ export default function HeavyGuide() {
         </p>
         <p>
           {t(
-            "Berikan kontrak global, milestone aktif, dan catatan proyek saat diperlukan. Tambahkan referensi dan bukti yang relevan saja. Target token bersifat opsional. Estimasi konteks dapat berbeda antar-model dan belum mencakup riwayat percakapan atau hasil alat.",
-            "Supply global rules, the active milestone, and project memory when needed. Include only relevant references and evidence. The token budget is optional. Estimates vary by model and exclude chat history and tool output.",
+            "Ikuti START_HERE.md. Baca aturan bersama dan tahap aktif. Periksa bukti prasyarat yang relevan. Batas peringatan bawaan 8.192 token per tahap. Lampiran, riwayat dan hasil alat dihitung terpisah.",
+            "Follow START_HERE.md. Read shared rules and the current step. Verify relevant prerequisite evidence. Warnings default to 8,192 tokens per step. Count attachments, history and tool output separately.",
           )}
         </p>
       </details>
@@ -160,8 +160,8 @@ export default function HeavyGuide() {
         </p>
         <p>
           {t(
-            "Minta agen memperbarui status, keputusan, dan bukti di PROJECT_MEMORY. Saat berganti sesi, gunakan folder terbaru agar agen bisa memeriksa bukti dan melanjutkan dari milestone berikutnya. Simpan folder itu sendiri karena aplikasi tidak menyinkronkannya.",
-            "Ask the agent to update status, decisions, and evidence in PROJECT_MEMORY. Use the latest folder in the next session so the agent can check the evidence and resume at the next milestone. Keep this folder yourself, as the app does not sync it.",
+            "Salin PROJECT_MEMORY sekali ke .promptforma/<packageId>/ privat di luar paket dan public. Simpan revisi, bukti dan keputusan di salinan itu. Lanjutkan dari bukti yang masih sah. Aplikasi tidak menyinkronkan catatan.",
+            "Copy PROJECT_MEMORY once to private .promptforma/<packageId>/ outside the package and public. Keep revisions, evidence and decisions in that copy. Resume from verified results. The app does not sync these records.",
           )}
         </p>
         <p>

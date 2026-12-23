@@ -1,6 +1,7 @@
 import { mid } from "./schema";
 
 export interface Plan {
+  explicit?: boolean;
   global: string[];
   milestones: {
     id: string;
@@ -386,14 +387,7 @@ function free(source: string): Slice[] {
           if (
             !current.after.size &&
             previous &&
-            (kind === "test" ||
-              kind === "release" ||
-              (kind === "clean" && lastTopic === "collect") ||
-              (kind === "analysis" &&
-                ["collect", "clean"].includes(lastTopic)) ||
-              (kind === "export" && lastTopic === "analysis") ||
-              (kind === "service" && lastTopic === "storage") ||
-              (kind === "ui" && lastTopic === "service"))
+            /^(?:dan|and)\b/i.test(label(clause.text))
           )
             current.after.add(previous);
         }
@@ -416,7 +410,8 @@ function free(source: string): Slice[] {
 
 export function plan(source: string): Plan {
   const issues: string[] = [];
-  const slices = explicit(source, issues) ?? free(source);
+  const declared = explicit(source, issues);
+  const slices = declared ?? free(source);
   if (!slices.some((s) => s.task)) {
     slices.length = 0;
     slices.push({
@@ -485,5 +480,5 @@ export function plan(source: string): Plan {
   }
   for (const range of ranges)
     parts.get(range.owner)!.push(source.slice(range.start, range.end));
-  return { global, milestones, ranges, issues };
+  return { global, milestones, ranges, issues, explicit: !!declared };
 }

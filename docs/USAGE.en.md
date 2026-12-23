@@ -17,7 +17,7 @@ Open `/workspace`, enter your instructions and choose **Split into Milestones**.
 
 Download `PAKET_PENGARAHAN.zip` and `PROMPT_EKSEKUSI.txt` from the same result. **HEAVY retains the original file even after edits.** Check both versions for sensitive content. SHA-256 detects byte changes. You still need to check meaning and verify the agent’s work.
 
-Place both files in a workspace your agent can read. Extract the ZIP into an empty subfolder and give the agent the TXT contents. For HEAVY, ask the agent to update `PROJECT_MEMORY/` with decisions, status and evidence. Keep that updated folder for the next session.
+Keep both files together. Extract separately and verify paths, manifest, package and source IDs, checksums and matching TXT. Follow START_HERE.md. Copy PROJECT_MEMORY once into private workspace .promptforma/<packageId>/ outside the original archive and public/. Record revisions and evidence atomically in that copy. Resume verified results. Default warning thresholds are 8,192 tokens for HEAVY and 4,096 for LIGHT. Count external attachments separately.
 
 ## Privacy and drafts
 

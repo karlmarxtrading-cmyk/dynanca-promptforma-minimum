@@ -134,50 +134,54 @@ test.each(["ID", "EN"] as const)(
       expect(lines[0]).toContain(label);
       expect(lines[1]).toMatch(/^\|(?:---\|){5}$/);
     }
-    expect(dec(files["AGENTS.md"])).toContain(status);
-    expect(dec(files["AGENTS.md"])).toContain(
-      "PROJECT_MEMORY/CURRENT_STATE.md",
-    );
+    expect(dec(files["START_HERE.md"])).toContain(".promptforma/<packageId>/");
+    expect(read(files, status).immutableSeed).toBe("PROJECT_MEMORY/");
   },
 );
 
-test("context includes each direct prerequisite once and warns only above the configured limit", async () => {
+test("context uses evidence instead of reloading prerequisite prompts and warns only above the configured limit", async () => {
   const { files, milestones, original } = await generate(4, "EN");
   const context = budgetSchema.parse(read(files, budget));
   expect(context.tokenizer).toContain("cl100k_base");
-  expect(context.target).toBeNull();
+  expect(context.target).toBe(8192);
   expect(context.warnings).toEqual([]);
   expect(context.source).toBe(estimate(original));
   const cost = (path: string) => estimate(dec(files[path]));
-  const fixed = Object.keys(files).filter(
-    (path) =>
-      /^(CONTRACT|PROJECT_MEMORY)\//.test(path) ||
-      ["AGENTS.md", "START_HERE.md", "EXECUTION_PROMPT.txt", graph].includes(
-        path,
-      ),
-  );
+  const fixed = [
+    "AGENTS.md",
+    "START_HERE.md",
+    "EXECUTION_PROMPT.txt",
+    "CONTEXT/CORE.md",
+  ];
   const global = fixed.reduce((total, path) => total + cost(path), 0);
   expect(context.global).toBe(global);
   for (const { id, dependencies } of milestones) {
     expect(context.files[msPath(id)]).toBe(cost(msPath(id)));
-    const direct = dependencies.reduce(
-      (sum, dep) => sum + cost(msPath(dep)),
-      0,
+    const route = read(files, "VALIDATION/READ_PLAN.json").steps.find(
+      (s: { id: string }) => s.id === id,
     );
-    expect(context.effective[id]).toBe(global + cost(msPath(id)) + direct);
+    expect(route.files).toEqual(expect.arrayContaining([...fixed, msPath(id)]));
+    for (const dep of dependencies)
+      expect(route.files).not.toContain(msPath(dep));
+    expect(context.effective[id]).toBe(
+      route.files.reduce((n: number, path: string) => n + cost(path), 0),
+    );
   }
   const limit = context.effective.M03;
   for (const target of [limit, limit - 1]) {
     const run = await generate(4, "EN", target);
     const next = budgetSchema.parse(read(run.files, budget));
     expect(next.target).toBe(target);
-    expect(next.warnings).toEqual(target === limit ? [] : ["M03"]);
+    const expected = milestones
+      .filter((m) => next.effective[m.id] > target)
+      .map((m) => m.id);
+    expect(next.warnings).toEqual(expected);
     expect(run.diagnostics.map((d) => d.code)).toEqual(
-      target === limit ? [] : ["DPIS-015"],
+      expected.map(() => "DPIS-015"),
     );
     const report = dec(run.files["VALIDATION/VALIDATION_REPORT.md"]);
     expect(report.split("\n")[0]).toBe(
-      target === limit ? "# VALID" : "# VALID_WITH_WARNINGS",
+      expected.length === 0 ? "# VALID" : "# VALID_WITH_WARNINGS",
     );
   }
 }, 30000);

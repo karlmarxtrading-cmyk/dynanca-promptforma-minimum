@@ -40,3 +40,9 @@ node tests/browser/resources.mjs
 | dpis.test.ts · interpolasi lama | JSONL, severity dan nilai literal. prompt.test.ts mencakup dua bahasa serta urutan tindakan. |
 
 Berkas contracts/PAKET_PENGARAHAN.zip dan contracts/PROMPT_EKSEKUSI.txt adalah fixture golden compiler historis 1.0.1 yang dibutuhkan package.test.ts. Keduanya berbeda dari paket pengarahan implementasi dan tidak disajikan melalui public/. Hasil VALID hanya menyatakan pemeriksaan struktur. Laporan A/B dan bukti build ada di luar paket web.
+
+## Perubahan ekspektasi 3.0
+
+- REQ-0016–0019 dan T01–02. briefing.test.ts memeriksa urutan melalui START_HERE, identitas dan inventaris lengkap, termasuk empat berkas baru. intelligence.test.ts mengukur rute eksplisit serta mengecualikan naskah prasyarat. Bukti prasyarat tetap diperlukan.
+- REQ-0020–0022 dan T11–13. package.test.ts tetap menguji fixture 1.0.1 dan hash persis ZIP 1.1.0 yang dipertahankan dalam contracts/MINIMUM-2.zip. Uji 3.0 memeriksa dua entri tambahan, template terisi dan persamaan isi kanonis terpisah dari footer. Batas bawaan kini numerik. Identitas mencakup target sehingga perubahan anggaran dapat mengubah hitungan token TXT. Hitung ulang pada target yang benar.
+- REQ-0023–0026 dan T09–10. Enam template berasal dari contracts/templates/source.json. Periksa PROVENANCE.json dan jalankan generator dengan --check. Berkas acuan historis, tata bahasa DPIS 1.0, batas sumber, larangan dan fixture penerimaan tetap.
